@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "int cookieCount {}\ndisplay cookieCount {}",
+            "thoughtSignature": "EqMBCqABAVjVB3sfbrfi/tuChYX6KVrEP3rHnXIZVfwP9vgQDQRWPtP9CzdsbaKmOYDvKZDMn8JPiHsLBFN4Jr20U43HgO0et8pJ6hzvjd9iXyuTmNbkoa5LH9KGh0UujB/68Jz5RyOsZFOZT9GsWSUqzTt2L7S1jf4Bt10Lq+MxamOvju5jqb5bRmD6zc4R5terXO3ueDXP//kZLmPeVN2slduIFg=="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 101,
+    "candidatesTokenCount": 9,
+    "totalTokenCount": 110,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 101
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "WpAwa8zLA6fbxs0P2v21sQc"
+}

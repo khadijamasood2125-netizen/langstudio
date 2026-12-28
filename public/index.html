@@ -1,0 +1,214 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LANGSTUDIO</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Outfit:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#17002b;--panel:#2b143fa6;--line:#e8b5ff33;--text:#f8efff;--mute:#d3bce6;--gold:#f5c96b;--terra:#ff9ec4;--sage:#9df0c4;--v:#6a00a8;--v2:#9c32da;--v3:#ce64ff}
+[data-t=light]{--bg:#f6e9ff;--panel:#ffffffb3;--line:#6a00a833;--text:#17002b;--mute:#4d3563;--gold:#7a5200;--terra:#a3005c;--sage:#0d6b45}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);font:16px/1.6 Outfit,system-ui,sans-serif;background:var(--bg)}
+body:before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(circle at 20% 30%,#6a00a866,transparent 40%),radial-gradient(circle at 80% 70%,#9c32da55,transparent 40%);animation:drift 18s ease-in-out infinite alternate}@keyframes drift{to{transform:translate(6%,-5%) rotate(8deg)}}
+header,.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{padding:14px 28px}h1{margin:0 auto 0 0;display:flex;gap:10px;align-items:center;font:800 22px Sora,sans-serif}h2{font:600 18px Sora,sans-serif;margin:0 0 12px}
+.shine,h1 span,.big,.hero h2{background:linear-gradient(110deg,#b8862f 20%,#f5c96b 40%,#fff6d5 50%,#f5c96b 60%,#b8862f 80%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}[data-t=light] :is(.shine,h1 span,.big,.hero h2){background-image:linear-gradient(110deg,#6b4700,#946500,#6b4700)}@keyframes shine{to{background-position:-220% 0}}
+section,nav,header{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}section{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;min-width:0;box-shadow:inset 0 1px #ffffff1f,0 18px 40px #0005;transition:transform .3s,border-color .3s}
+nav{position:sticky;top:10px;z-index:5;display:flex;gap:4px;width:max-content;max-width:calc(100% - 24px);margin:0 auto;padding:6px;overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:99px}
+input,select,button,textarea{font:inherit;color:var(--text);background:#17002b66;border:1px solid var(--line);border-radius:12px;padding:8px 14px}[data-t=light] :is(input,select,button,textarea){background:#fff9}option{color:#17002b}
+button{cursor:pointer;white-space:nowrap;transition:.25s}button:hover{border-color:var(--gold);transform:translateY(-2px)}nav button{border:0;background:none;border-radius:99px}
+.go,nav button.on{background:linear-gradient(120deg,var(--v),var(--v2));color:#fff;box-shadow:0 6px 20px #9c32da66;border:1px solid #f5c96b88}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+main{display:grid;grid-template-columns:230px minmax(0,1.3fr) minmax(0,1fr);gap:18px;padding:22px 28px}.pad{padding:22px 28px}label{display:block;color:var(--mute);margin-bottom:8px;font-size:14px}label input{width:100%}
+.ed{display:grid;grid-template-columns:40px minmax(0,1fr);height:420px;margin-top:10px;border:1px solid var(--line);border-radius:14px;background:#0d0019cc;color:#f8efff}[data-t=light] .ed{background:#fff}
+.ed pre,.ed textarea{margin:0;padding:12px;font:14px/22px 'JetBrains Mono',monospace;white-space:pre;tab-size:4;border:0;border-radius:0}.ed textarea{background:none;color:transparent;caret-color:var(--gold);resize:none}.ed button{transform:none}
+#nums{color:var(--mute);text-align:right;padding:12px 6px;overflow:hidden}.wrap{position:relative;min-width:0;color:var(--text)}.wrap>*{position:absolute;inset:0;width:100%;height:100%;overflow:auto}#hl{overflow:hidden}.k{color:var(--gold)}.s{color:var(--sage)}.n{color:var(--terra)}
+#rail{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}#rail span{flex:1;text-align:center;border-bottom:4px solid var(--line);color:var(--mute);font-size:13px;transition:.4s}#rail .pass{border-color:var(--gold);color:var(--text)}#rail .fail{border-color:var(--terra);color:var(--terra)}
+#view{overflow:auto;height:340px;margin:10px 0;font:13px/1.8 'JetBrains Mono',monospace;white-space:pre-wrap}td,th{padding:4px 14px 4px 0;border-bottom:1px solid var(--line);text-align:left}#tabs .on{border-color:var(--gold);color:var(--gold)}
+.page{display:none}.page.act{display:block;animation:in .5s ease}main.page.act{display:grid}@keyframes in{from{opacity:0;transform:translateY(18px)}}
+#home{position:relative;min-height:80vh;overflow:hidden}#home canvas{position:absolute;inset:0;width:100%;height:100%}.hero{position:relative;padding:9vh 6vw;max-width:680px}.hero h2{font-size:clamp(36px,6vw,72px);font-weight:800;line-height:1.1;margin:0 0 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:16px}.cards section:hover{transform:translateY(-6px);border-color:var(--gold)}.big{font:800 44px Sora,sans-serif}#wc{width:100%;height:240px}iframe{width:100%;height:400px;background:#fff;border:0;border-radius:14px}
+.meter{display:grid;grid-template-columns:100px 1fr 30px;gap:8px;margin:6px 0}.meter i{display:block;background:linear-gradient(90deg,var(--v2),var(--gold));border-radius:9px;transition:width .8s}
+#toast{position:fixed;right:20px;bottom:20px;background:var(--v);color:#fff;border:1px solid var(--gold);padding:10px 18px;border-radius:14px;opacity:0;transform:translateY(20px);transition:.3s;pointer-events:none}#toast.on{opacity:1;transform:none}
+#splash{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:20px;overflow:auto;background:radial-gradient(circle at 50% 35%,#2b143f,#17002b 70%);color:#f8efff;transition:opacity .6s,visibility .6s}#splash.off{opacity:0;visibility:hidden}#splash p{max-width:540px;margin:0;color:#d3bce6}#splash button{color:#fff}
+#splash svg{width:110px;height:110px;animation:float 3s ease-in-out infinite alternate}@keyframes float{to{transform:translateY(-10px)}}#load{width:240px;height:5px;border-radius:9px;background:#fff2;overflow:hidden}#load i{display:block;height:100%;background:linear-gradient(90deg,#9c32da,#f5c96b);animation:fill 2s ease forwards}@keyframes fill{from{width:0}to{width:100%}}#enter{animation:in .5s 2s both}
+@media(max-width:950px){main{grid-template-columns:1fr;padding:12px}nav{margin:0 12px}}@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+
+:root{--bg:#0c1016;--panel:#ffffff0d;--line:#ffffff1f;--text:#eef2f5;--mute:#9fadba;--gold:#f2c66d;--terra:#ff8f8f;--sage:#6fe0c4;--a:#35c2b0;--v:#1c6f6a;--v2:#35c2b0}
+html[data-th=emerald]{--bg:#07140f;--a:#4fd08a;--v:#14603f}html[data-th=rose]{--bg:#170d11;--a:#f07c96;--v:#8c2f47}html[data-th=plum]{--bg:#140d1c;--a:#b58cf0;--v:#50307a}
+html[data-th=light]{--bg:#f3f1ec;--panel:#ffffffb8;--line:#1a242c22;--text:#16202a;--mute:#4f5d69;--gold:#855c06;--terra:#b02a37;--sage:#0b6b57}
+body{padding-left:216px;transition:padding .3s,background .4s}body:before{background:radial-gradient(circle at 15% 20%,color-mix(in srgb,var(--a) 22%,transparent),transparent 38%),radial-gradient(circle at 85% 80%,#f2c66d22,transparent 38%)}
+section,nav,header{backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%)}section{background:linear-gradient(145deg,#ffffff14,transparent 60%),var(--panel)}
+nav{position:fixed;inset:12px auto 12px 12px;width:192px;margin:0;flex-direction:column;flex-wrap:nowrap;border-radius:22px;padding:12px 8px;overflow:auto;transition:.3s}nav button{display:flex;gap:12px;align-items:center;text-align:left;border-radius:12px}nav button *{pointer-events:none}nav i{font-style:normal}nav b{width:22px;text-align:center}
+body.mini{padding-left:88px}body.mini nav{width:64px}body.mini nav i{display:none}
+.go,nav button.on{background:linear-gradient(120deg,#f8dc97,#e3ac45);color:#1b1406;border-color:#fff3;box-shadow:0 6px 22px #e3ac4540}#theme,h1 svg+span{display:none}h1:after{content:"LANGSTUDIO";color:var(--gold)}
+input,select,button,textarea{background:#ffffff0a}option{color:#16202a;background:#fff}.ed{background:#05080cd0;resize:vertical;overflow:hidden;min-height:240px}
+#splash{background:radial-gradient(circle at 50% 30%,#14333a,#0c1016 70%)}#splash p{color:#b8c6d1}#load i,.meter i{background:linear-gradient(90deg,#35c2b0,#f2c66d)}#toast{background:var(--v)}
+.page.act section{animation:in .55s both}.page.act section:nth-child(2){animation-delay:.08s}.page.act section:nth-child(3){animation-delay:.16s}.page.act section:nth-child(n+4){animation-delay:.24s}
+button{position:relative;overflow:hidden}.rip{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:#fff8;pointer-events:none;animation:rip .6s forwards}@keyframes rip{to{transform:scale(18);opacity:0}}
+body.nokw main>section:first-child,body.nores main>section:nth-child(3){display:none}body.nokw main{grid-template-columns:1.3fr 1fr}body.nores main{grid-template-columns:230px 1fr}body.nokw.nores main,body.focus main{grid-template-columns:1fr}body.focus main>section:not(:nth-child(2)){display:none}body.focus .ed{height:70vh}
+.busy{animation:pulse 1s infinite alternate}@keyframes pulse{to{opacity:.4}}body.calm *{animation:none!important;transition:none!important}body.calm #enter{opacity:1}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-2px}#c3{cursor:pointer}.hero{pointer-events:none}.hero button{pointer-events:auto}
+@media(max-width:950px){body,body.mini{padding-left:72px}nav{width:58px;inset:8px auto 8px 6px}nav i{display:none}body.nokw main,body.nores main,main{grid-template-columns:1fr}}
+</style>
+<div id="splash"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0c2"/><stop offset=".5" stop-color="#f5c96b"/><stop offset="1" stop-color="#b8862f"/></linearGradient></defs><path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z" fill="#10242b" stroke="url(#g2)" stroke-width="3"/><path d="M22 22 12 32l10 10M42 22l10 10-10 10M36 18l-8 28" fill="none" stroke="url(#g2)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 class="shine" style="font-size:44px;margin:0">LANGSTUDIO</h2><p>Create your own programming language, write code in your own words, and watch a compiler written in C process it: tokens, parsing, type checks, TAC, optimization and output. Then build web pages with simple commands.</p><div id="load"><i></i></div><div id="enter" class="bar"><button class="go" data-go="dash">Open dashboard</button><button class="go" data-go="editor">Open code editor</button></div></div>
+<header><h1><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0c2"/><stop offset=".5" stop-color="#f5c96b"/><stop offset="1" stop-color="#b8862f"/></linearGradient></defs><path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z" fill="#10242b" stroke="url(#g1)" stroke-width="3"/><path d="M22 22 12 32l10 10M42 22l10 10-10 10M36 18l-8 28" fill="none" stroke="url(#g1)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LANGSTUDIO</span></h1><input id="name" value="Nova" aria-label="Language name"><select id="saved" aria-label="Saved languages"><option value="">Open saved…</option></select><button id="save">Save</button><button id="theme">Change theme</button></header>
+<nav id="nav"></nav>
+<div id="home" class="page act"><canvas id="c3" aria-hidden="true"></canvas><div class="hero"><h2>Build a language. Watch it compile.</h2><p>LANGSTUDIO lets you choose your own keywords, write programs, and follow them through a compiler written in C: tokens, parsing, type checks, Three-Address Code, optimization and output. You can also turn simple commands into a web page.</p><button class="go" data-go="editor">Open the editor</button> <button data-go="learn">Start with a template</button></div></div>
+<div id="dash" class="page pad"><section style="margin-bottom:14px"><h2>Welcome to your studio</h2><p>Pick your keywords, write a program, then run it.</p><button class="go" data-go="editor">New program</button> <button data-go="learn">Templates</button> <button data-go="web">Build a web page</button> <button data-go="gram">View grammar</button></section><div class="cards"><section><h2>Errors by phase, this session</h2><div id="chart"></div></section><section><h2>Recent projects</h2><div id="recent"></div></section></div><div class="cards" id="stats"></div><section><h2>Recent errors</h2><div id="hist">No errors yet.</div></section></div>
+<div id="learn" class="page pad"><div class="cards" id="tpl"></div><section><h2>How to write code</h2><p>Declare: <code>whole x = 5</code>. Print: <code>show x</code>. Condition: <code>check x &gt; 2 { } otherwise { }</code>. Loop: <code>repeat x &lt; 9 { }</code>. No semicolons. Words change when you change your keywords.</p></section></div>
+<div id="gram" class="page pad"><section><h2>Grammar explorer</h2><div id="gout" style="overflow:auto"></div></section></div>
+<div id="web" class="page pad"><div class="cards"><section><h2>Web commands</h2><textarea id="wc" style="position:static;color:var(--text);border:1px solid var(--line)" aria-label="Web commands">page "My Portfolio"
+color background #f4efe6
+nav "Home  About  Contact"
+heading "Welcome to my website"
+text "I am a developer"
+input "Your email"
+button "Contact me"</textarea><button class="go" id="gen">Generate website</button> <button id="dl">Download HTML</button><p id="werr" role="status"></p></section><section><iframe id="pv" sandbox="allow-scripts" title="Website preview"></iframe></section></div></div>
+<div id="set" class="page pad"><div class="cards"><section><h2>Theme</h2><div id="themes" class="bar"></div></section><section><h2>Editor text size</h2><input type="range" id="fs" min="11" max="22" value="14" aria-label="Editor text size"></section><section><h2>Motion and layout</h2><label><input type="checkbox" id="calm" style="width:auto"> Turn animations off</label><label><input type="checkbox" id="mini" style="width:auto"> Small sidebar</label></section></div></div>
+<div id="help" class="page pad"><div class="cards"><section><h2>Shortcuts</h2><p>Ctrl+Enter runs code. Esc leaves full screen. Drag the lower corner of the editor to resize it.</p></section><section><h2>Compiler stages</h2><p>Lexer makes tokens. Parser checks structure. Semantic checks types. TAC is the middle code. Optimizer folds constants and removes dead code.</p></section><section><h2>AI help</h2><p>Put your Gemini key in a file named gemini.key, then restart the server.</p></section></div></div>
+<div id="proj" class="page pad"><section><h2>My projects</h2><input id="find" placeholder="Search by name"><div id="plist"></div></section></div>
+<main id="editor" class="page">
+<section><h2>Your keywords</h2><label>Number type<input value="whole"></label><label>Print<input value="show"></label><label>If<input value="check"></label><label>Else<input value="otherwise"></label><label>While loop<input value="repeat"></label><label>Decimal type<input value="decimal"></label><label>Text type<input value="words"></label><label>True/false type<input value="flag"></label><label>AND<input value="and"></label><label>OR<input value="or"></label><label>NOT<input value="not"></label></section>
+<section><div class="bar"><h2 style="margin:0 auto 0 0">Editor</h2><button id="build">Build</button><button id="run" class="go">Run</button></div>
+<div class="bar" style="margin-top:8px"><button id="new">Clear</button><button id="openf">Open file</button><button id="savef">Download code</button><button id="small" aria-label="Smaller text">A−</button><button id="large" aria-label="Larger text">A+</button><button id="ren">Rename project</button><input type="file" id="file" accept=".lang,.txt" hidden></div><div class="ed"><pre id="nums"></pre><div class="wrap"><pre id="hl" aria-hidden="true"></pre><textarea id="code" spellcheck="false" wrap="off" aria-label="Source code">whole a = 5 + 10
+whole i = 0
+repeat i < 3 {
+    show a + i
+    i = i + 1
+}
+check a > 10 {
+    show "Big number"
+} otherwise {
+    show "Small number"
+}</textarea></div></div><small id="status">Ctrl+Enter runs your program</small></section>
+<section><div id="rail"><span>Lexical</span><span>Syntax</span><span>Semantic</span><span>TAC</span><span>Optimize</span><span>Run</span></div>
+<div class="bar" id="tabs"><button data-v="output">Output</button><button data-v="tokens">Tokens</button><button data-v="tac">TAC</button><button data-v="opt">Optimized</button></div>
+<div id="view" aria-live="polite">Press Run to compile your program.</div><div class="bar"><input id="q" placeholder="Ask about your code" aria-label="Question for AI" style="flex:1"><button class="go" id="ask">Ask AI</button></div></section>
+</main>
+<script>
+const errs=[];
+const $=s=>document.querySelector(s),kws=()=>[...document.querySelectorAll('label input')].map(i=>i.value.trim()),ta=$('#code');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let res,tab='output';
+function paint(){const k=kws();$('#hl').innerHTML=ta.value.split(/("[^"\n]*"|\b\w+\b)/).map((t,i)=>i%2?`<span class="${t[0]=='"'?'s':k.includes(t)?'k':/^\d/.test(t)?'n':''}">${esc(t)}</span>`:esc(t)).join('')+'\n';
+$('#nums').textContent=ta.value.split('\n').map((_,i)=>i+1).join('\n')}
+ta.onscroll=()=>{$('#hl').scrollTop=$('#nums').scrollTop=ta.scrollTop;$('#hl').scrollLeft=ta.scrollLeft};
+ta.onkeydown=e=>{if(e.key=='Tab'&&!e.shiftKey){e.preventDefault();ta.setRangeText('    ',ta.selectionStart,ta.selectionEnd,'end');paint()}};
+document.addEventListener('input',paint);
+function show(){document.querySelectorAll('#tabs button').forEach(b=>b.className=b.dataset.v==tab?'on':'');if(!res)return;const v=$('#view'),e=res.error;
+if(res.fail){v.textContent=res.fail;return}
+if(e&&tab=='output'){v.textContent=`${e.phase} error${e.line?' on line '+e.line:''}\n${e.msg}\nHow to fix: ${e.hint}`;return}
+if(tab=='tokens')v.innerHTML='<table><tr><td>Line<td>Type<td>Token</tr>'+res.tokens.map(t=>'<tr>'+t.map(x=>'<td>'+esc(x)).join('')).join('')+'</table>';
+else if(tab=='output')v.textContent=res.built?`Build successful. ${res.tac.length} instructions, ${res.opt.length} after optimization.`:(res.output.join('\n')||'Program finished with no output.')+(res.warnings?'\n\nWarning, declared but never used: '+res.warnings:'');
+else v.textContent=res[tab].join('\n')||'Nothing generated.'}
+function rail(){const e=res&&res.error,order=['Lexical','Syntax','Semantic','Code generation',null,'Runtime'];const at=e?order.indexOf(e.phase):9;
+document.querySelectorAll('#rail span').forEach((s,i)=>s.className=!res||res.fail?'':i<at&&!(res.built&&i==5)?'pass':i==at?'fail':'')}
+async function post(url){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('#name').value,kw:kws(),code:ta.value,web:$('#wc').value})});return r.json()}
+async function compile(built){try{res=await post('/api/run');if(built&&res.error&&res.error.phase=='Runtime')res.error=null;res.built=built}catch{res={fail:'Server is not reachable. Start it with: node server.js'}}tab='output';rail();show();if(res.error){errs.unshift(`${res.error.phase}, line ${res.error.line}: ${res.error.msg}`);errs.length=Math.min(errs.length,10)}}
+$('#build').onclick=()=>compile(true);$('#run').onclick=()=>compile(false);
+$('#tabs').onclick=e=>{if(e.target.dataset.v){tab=e.target.dataset.v;show()}};
+let list=[];async function load(){try{setTimeout(draw);list=await(await fetch('/api/projects')).json();$('#saved').innerHTML='<option value="">Open saved…</option>'+list.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('')}catch{}}
+$('#saved').onchange=e=>{const p=list[e.target.value];if(!p)return;const d=JSON.parse(p.data);$('#name').value=p.name;ta.value=d.code;if(d.web)$('#wc').value=d.web;document.querySelectorAll('label input').forEach((x,i)=>x.value=d.kw[i]??x.value);paint()};
+$('#save').onclick=async()=>{const r=await post('/api/save');$('#view').textContent=r.fail||'Saved '+$('#name').value;load()};
+$('#theme').onclick=()=>{const d=document.documentElement;d.dataset.t=d.dataset.t?'':'light'};
+const pages={home:'Home',dash:'Dashboard',learn:'Learn',editor:'Editor and compiler',gram:'Grammar',web:'Web studio',proj:'Projects'};
+$('#nav').innerHTML=Object.entries(pages).map(([k,v])=>`<button data-go="${k}">${v}</button>`).join('');
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('act',p.id==id));document.querySelectorAll('#nav button').forEach(b=>b.className=b.dataset.go==id?'on':'');if(id=='gram')gram();draw()}
+document.addEventListener('click',e=>{const d=e.target.dataset;if(d.go)go(d.go);if(d.t!=null){const t=T[d.t];document.querySelectorAll('label input').forEach((x,i)=>x.value=t[1][i]??x.defaultValue);ta.value=t[2];paint();go('editor')}
+if(d.open!=null){$('#saved').onchange({target:{value:d.open}});go('editor')}if(d.del!=null&&confirm('Delete this project?'))post2('/api/delete',{name:list[d.del].name,kw:kws()}).then(load)});
+const T=[['Nova (beginner)',['whole','show','check','otherwise','repeat'],'show "Hello World"\nwhole age = 20\ncheck age > 18 {\n    show "Adult"\n}'],
+['Basic',['int','print','if','else','while'],'int n = 1\nwhile n <= 5 {\n    print n\n    n = n + 1\n}'],
+['Mathematical',['num','reveal','when','orelse','loop'],'num f = 1\nnum i = 1\nloop i <= 6 {\n    f = f * i\n    i = i + 1\n}\nreveal f'],
+['Roman Urdu',['adad','dikhao','agar','warna','jabtak'],'adad x = 7\nagar x > 5 {\n    dikhao "Bara"\n} warna {\n    dikhao "Chota"\n}']];
+$('#tpl').innerHTML=T.map((t,i)=>`<section><h2>${t[0]}</h2><p>${t[1].join(', ')}</p><button data-t="${i}">Try example</button></section>`).join('');
+function draw(){$('#stats').innerHTML=[[list.length,'Saved projects'],[new Set(list.map(p=>JSON.parse(p.data).kw.join())).size,'Different languages'],[list.filter(p=>JSON.parse(p.data).web).length,'With web pages']].map(x=>`<section><div class="big">${x[0]}</div>${x[1]}</section>`).join('');
+$('#hist').textContent=errs.join(' | ')||'No errors yet.';const q=$('#find').value.toLowerCase();
+$('#plist').innerHTML=list.map((p,i)=>p.name.toLowerCase().includes(q)?`<p>${esc(p.name)} <button data-open="${i}">Open</button> <button data-del="${i}">Delete</button></p>`:'').join('')||'<p>No projects found. Save one from the editor.</p>'}
+$('#find').oninput=draw;
+async function post2(u,b){try{return await(await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)})).json()}catch{return{fail:'Server is not reachable.'}}}
+async function gram(){const g=await post2('/api/grammar',{kw:kws()});$('#gout').innerHTML=g.fail?esc(g.fail):`<p>${g.ll1?'This grammar is LL(1): no conflicts.':'LL(1) conflict found.'} Keyword terminals in FIRST and FOLLOW use your words. ε means empty.</p><table><tr><th>Non-terminal<th>FIRST<th>FOLLOW</tr>${g.sets.map(x=>`<tr><td>${x[0]}<td>${esc(x[1].concat(x[2]?['ε']:[]).join('  '))}<td>${esc(x[3].join('  '))}`).join('')}</table><h2>Rules</h2>${g.rules.map(r=>{const[a,...b]=r.split(' ');return esc(a+' → '+(b.join(' ')||'ε'))}).join('<br>')}`}
+let site='';$('#gen').onclick=async()=>{const r=await post2('/api/web',{kw:kws(),code:$('#wc').value});const m=(r.html||'').match(/ERR (.*)/);$('#werr').textContent=r.fail||(m?m[1]:'Website generated.');if(!r.fail&&!m)$('#pv').srcdoc=site=r.html};
+$('#dl').onclick=()=>{if(!site){$('#werr').textContent='Generate the website first.';return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([site],{type:'text/html'}));a.download='website.html';a.click()};
+
+$('#ask').onclick=async()=>{const v=$('#view');v.textContent='Thinking…';const r=await post2('/api/ai',{kw:kws(),code:ta.value,q:$('#q').value||'Explain my error or improve my code',error:res&&res.error?res.error.msg:'none'});v.textContent=r.text||r.fail};
+paint();show();load();
+document.body.insertAdjacentHTML('beforeend','<div id="toast" role="status"></div>');
+let tm;const toast=m=>{const t=$('#toast');t.textContent=m;t.className='on';clearTimeout(tm);tm=setTimeout(()=>t.className='',2500)};
+const draw0=draw;draw=()=>{draw0();
+document.querySelectorAll('#stats .big').forEach(el=>{const n=+el.textContent;let i=0;el.textContent=0;const t=setInterval(()=>{el.textContent=Math.min(n,++i);if(i>=n)clearInterval(t)},Math.max(20,500/(n||1)))});
+const ph=['Lexical','Syntax','Semantic','Runtime'],c=ph.map(p=>errs.filter(e=>e.startsWith(p)).length),mx=Math.max(1,...c);
+$('#chart').innerHTML=ph.map((p,i)=>`<div class="meter">${p}<span><i style="width:${c[i]/mx*100}%;height:100%"></i></span>${c[i]}</div>`).join('');
+$('#recent').innerHTML=list.slice(0,5).map((p,i)=>`<p><button data-open="${i}">${esc(p.name)}</button></p>`).join('')||'Nothing saved yet. Press Save in the editor.'};
+const go0=go;go=id=>{if(!pages[id])id='home';go0(id);if(location.hash!='#'+id)location.hash=id;scrollTo(0,0)};
+onhashchange=()=>go(location.hash.slice(1));
+const status=()=>{const a=ta.value.slice(0,ta.selectionStart).split('\n');$('#status').textContent=`Line ${a.length}, column ${a.at(-1).length+1}. Ctrl+Enter runs your program.`};
+ta.addEventListener('keyup',status);ta.addEventListener('click',status);
+ta.addEventListener('keydown',e=>{const i=ta.selectionStart,j=ta.selectionEnd,put=(t,back=0)=>{e.preventDefault();ta.setRangeText(t,i,j,'end');ta.selectionStart=ta.selectionEnd=ta.selectionStart-back;paint()};
+if(e.key=='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('#run').click()}
+else if(e.key=='Enter'){const l=ta.value.slice(0,i).split('\n').pop();put('\n'+l.match(/^ */)[0]+(l.trim().endsWith('{')?'    ':''))}
+else if(e.key=='{')put('{}',1);else if(e.key=='(')put('()',1)});
+let size=14;const zoom=d=>{size=Math.min(22,Math.max(11,size+d));ta.style.fontSize=$('#hl').style.fontSize=$('#nums').style.fontSize=size+'px'};
+$('#small').onclick=()=>zoom(-1);$('#large').onclick=()=>zoom(1);
+$('#new').onclick=()=>{if(confirm('Clear the editor?')){ta.value='';paint();ta.focus()}};
+$('#openf').onclick=()=>$('#file').click();
+$('#file').onchange=async e=>{const f=e.target.files[0];if(f){ta.value=(await f.text()).replace(/\r/g,'');paint();toast('Opened '+f.name)}e.target.value=''};
+$('#savef').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ta.value]));a.download=($('#name').value||'program')+'.lang';a.click()};
+$('#save').onclick=async()=>{const r=await post('/api/save');toast(r.fail||'Project saved');load()};
+$('#ren').onclick=async()=>{const old=$('#name').value,n=(prompt('New project name',old)||'').trim().slice(0,40);if(!n||n==old)return;
+if(!list.some(p=>p.name==old))return toast('Save the project first');if(list.some(p=>p.name==n))return toast('That name is already used');
+$('#name').value=n;const r=await post('/api/save');if(r.fail){$('#name').value=old;return toast(r.fail)}await post2('/api/delete',{name:old,kw:kws()});load();toast('Renamed to '+n)};
+go(location.hash.slice(1));
+
+
+if(location.hash&&location.hash!='#home')$('#splash').classList.add('off');
+$('#splash').addEventListener('click',e=>{if(e.target.dataset.go)$('#splash').classList.add('off')});
+const api=(u,name,code,web,q,err)=>fetch(u,{method:'POST',headers:{'X-LS':'1'},body:[kws().join(),name,code,web,q,err].map(x=>String(x||'').replace(/[\x1e\x1f]/g,'')).join('\x1f')});
+const badKw=()=>{const k=kws();return k.every(x=>/^[A-Za-z_]\w{0,29}$/.test(x))&&new Set([...k,'true','false']).size==13?'':'Keywords must be 11 different words, not true or false'};
+post=async u=>{const m=badKw();if(m)return{fail:m};return(await api(u,$('#name').value.trim().slice(0,40),ta.value,$('#wc').value)).json()};
+post2=async(u,b)=>{try{const m=u!='/api/delete'&&badKw();if(m)return{fail:m};const r=await api(u,b.name,b.code);return u=='/api/web'?{html:await r.text()}:await r.json()}catch{return{fail:'Server is not reachable. Run start.bat.'}}};
+load=async()=>{try{list=(await(await fetch('/api/projects')).text()).split('\x1e').filter(Boolean).map(r=>{const[name,kw,code,web]=r.split('\x1f');return{name,data:JSON.stringify({kw:kw.split(','),code,web})}});$('#saved').innerHTML='<option value="">Open saved…</option>'+list.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('');draw()}catch{}};
+const near=(a,b)=>{let r=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let d=r[0];r[0]=i;for(let j=1;j<=b.length;j++){const t=r[j];r[j]=Math.min(t+1,r[j-1]+1,d+(a[i-1]!=b[j-1]));d=t}}return r[b.length]};
+function suggest(e){const k=kws(),L=ta.value.split('\n'),names=[...ta.value.matchAll(new RegExp(`\\b(?:${[k[0],k[5],k[6],k[7]].join('|')})\\s+(\\w+)`,'g'))].map(m=>m[1]),known=[...k,...names,'true','false'];
+if(e.msg.includes("Expected '}'"))return{label:'Add the missing }',code:ta.value+'\n}'};
+for(const i of[e.line-1,e.line-2,e.line]){const l=L[i];if(l==null)continue;let n=l,label;
+if(e.msg.startsWith('Unknown character')){n=l.replace(/;/g,'');label='Remove the semicolon'}
+else if(e.msg.startsWith('String is not closed')&&(l.split('"').length%2==0)){n=l+'"';label='Close the quote'}
+else if(e.msg.includes('already declared')){n=l.replace(new RegExp(`^(\\s*)(${[k[0],k[5],k[6],k[7]].join('|')})\\s+`),'$1');label='Assign without declaring again'}
+else if(e.msg.includes('different type')&&l.includes('"')){n=l.replace(new RegExp(`\\b(${k[0]}|${k[5]})\\b`),k[6]);label='Use the text type'}
+else if(/declar|cannot start/.test(e.msg)){for(const w of l.replace(/"[^"]*"/g,'').match(/\b[A-Za-z_]\w*/g)||[]){if(known.includes(w))continue;const c=known.find(x=>near(w,x)<=(w.length>3?2:1));if(c){n=l.replace(new RegExp(`\\b${w}\\b`),c);label=`Change “${w}” to “${c}”`;break}}}
+if(n!=l){L[i]=n;return{label:`${label} (line ${i+1})`,code:L.join('\n')}}}}
+const offer=(label,code)=>{const b=document.createElement('button');b.className='go';b.textContent=label;b.onclick=()=>{ta.value=code;paint();$('#run').click();toast('Fix applied')};$('#view').append('\n\n',b)};
+const show0=show;show=()=>{show0();if(tab=='output'&&res&&res.error){const f=suggest(res.error);if(f)offer('Apply fix: '+f.label,f.code)}};
+async function ai(q){const v=$('#view');v.textContent='Thinking…';try{const j=await(await api('/api/ai','',ta.value,'',q,res&&res.error?res.error.msg:'none')).json();if(j.nokey){v.textContent='AI is off. Set GEMINI_API_KEY, then restart the server.';return null}const t=(j.candidates?.[0]?.content?.parts||[]).map(c=>c.text||'').join('');v.textContent=t||j.error?.message||'No answer';return t}catch{v.textContent='AI request failed. Check your internet connection.'}}
+$('#ask').onclick=()=>ai($('#q').value||'Explain my error or how to improve this code, briefly.');
+$('#ask').insertAdjacentHTML('afterend','<button id="aifix">Fix with AI</button>');
+$('#aifix').onclick=async()=>{const t=await ai('Fix this code. Reply with only the full corrected code, no explanation and no markdown.');if(t)offer('Use this code',t.replace(/^```\w*\n?|```\s*$/g,''))};
+load();
+
+const icons={home:'⌂',dash:'▦',learn:'✦',editor:'⌨',gram:'≣',web:'◎',proj:'▤',set:'⚙',help:'?'};pages.set='Settings';pages.help='Help';
+$('#nav').innerHTML=Object.entries(pages).map(([k,v])=>`<button data-go="${k}" title="${v}"><b>${icons[k]}</b><i>${v}</i></button>`).join('');
+const pref=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{}};
+const theme=t=>{const d=document.documentElement;d.dataset.th=t;d.dataset.t=t=='light'?'light':'';pref('th',t)};
+$('#themes').innerHTML=[['gold','Midnight gold','#35c2b0'],['emerald','Emerald','#4fd08a'],['rose','Rose','#f07c96'],['plum','Plum','#b58cf0'],['light','Ivory light','#f3f1ec']].map(t=>`<button data-th="${t[0]}"><span class="sw" style="background:${t[2]}"></span>${t[1]}</button>`).join('');
+const flag=(c,on)=>{document.body.classList.toggle(c,on);pref(c,on?1:'')};
+for(const c of['calm','mini']){$('#'+c).checked=!!pref(c);flag(c,!!pref(c));$('#'+c).onchange=e=>flag(c,e.target.checked)}
+theme(pref('th')||'gold');
+$('#fs').oninput=e=>{for(const id of['#code','#hl','#nums'])$(id).style.fontSize=e.target.value+'px'};
+$('header').insertAdjacentHTML('afterbegin','<button id="side" aria-label="Open or close sidebar">☰</button>');
+$('#side').onclick=()=>{const on=!document.body.classList.contains('mini');flag('mini',on);$('#mini').checked=on};
+$('#openf').parentElement.insertAdjacentHTML('beforeend','<button data-tog="nokw">Keywords panel</button><button data-tog="nores">Results panel</button><button data-tog="focus">Full screen</button>');
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.th)theme(b.dataset.th);if(b.dataset.tog)document.body.classList.toggle(b.dataset.tog);if(b.dataset.go!='editor')document.body.classList.remove('focus');
+const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='rip';s.style.left=e.clientX-r.left+'px';s.style.top=e.clientY-r.top+'px';b.append(s);setTimeout(()=>s.remove(),600)});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')document.body.classList.remove('focus')});
+const ai0=ai,memo=new Map();ai=async q=>{const key=JSON.stringify([q,ta.value,kws()]),v=$('#view'),btn=[$('#ask'),$('#aifix')];if(memo.has(key))return v.textContent=memo.get(key);
+btn.forEach(b=>b.disabled=true);v.classList.add('busy');const t=await ai0(q);btn.forEach(b=>b.disabled=false);v.classList.remove('busy');if(t)memo.set(key,t);return t};
+$('#q').onkeydown=e=>{if(e.key=='Enter'&&!$('#ask').disabled)$('#ask').click()};
+{const cv=$('#c3'),g=cv.getContext('2d'),ex=[['x','=','5','+','10','15'],['y','=','6','*','7','42'],['z','=','20','-','8','12']];let n=0,t0=0,pos=[];
+cv.onclick=()=>{n=(n+1)%3;t0=performance.now()};
+const names=['1. Source code','2. Lexer: tokens','3. Parser: syntax tree','4. Optimizer: constant folding','5. Output'];
+(function draw2(now){requestAnimationFrame(draw2);const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;const d=devicePixelRatio||1;if(cv.width!=w*d){cv.width=w*d;cv.height=h*d}g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
+const wide=w>800,W=wide?w*.44:w-24,H=Math.min(420,h-40),X=wide?w-W-30:12,Y=(h-H)/2,calm=document.body.classList.contains('calm'),p=calm?2:Math.floor((now-t0)/2200)%5,e=ex[n],css=getComputedStyle(document.documentElement),c=k=>css.getPropertyValue(k);
+g.globalAlpha=wide?1:.18;const box=(x,y,bw,bh,fill,line)=>{g.beginPath();g.roundRect(x,y,bw,bh,14);g.fillStyle=fill;g.fill();g.strokeStyle=line;g.stroke()};box(X,Y,W,H,'#ffffff0c',c('--line'));
+const line=[[.22,.5],[.36,.5],[.5,.5],[.64,.5],[.78,.5]],tok=[[.1,.45],[.3,.45],[.5,.45],[.7,.45],[.9,.45]],tree=[[.3,.46],[.5,.22],[.58,.74],[.7,.46],[.84,.74]],fold=[[.3,.62],[.5,.34],[.7,.62],[.7,.62],[.7,.62]],out=[[.32,.5],[.5,.5],[.68,.5],[.68,.5],[.68,.5]],to=[line,tok,tree,fold,out][p];
+to.forEach((q,i)=>{pos[i]=pos[i]||[...q];pos[i][0]+=(q[0]-pos[i][0])*.09;pos[i][1]+=(q[1]-pos[i][1])*.09});const at=i=>[X+pos[i][0]*W,Y+pos[i][1]*H];
+if(p==2||p==3)for(const[a,b]of p==2?[[1,0],[1,3],[3,2],[3,4]]:[[1,0],[1,3]]){g.beginPath();g.moveTo(...at(a));g.lineTo(...at(b));g.strokeStyle=c('--a');g.lineWidth=2;g.stroke();g.lineWidth=1}
+g.font='600 18px JetBrains Mono,monospace';g.textAlign='center';g.textBaseline='middle';
+for(let i=0;i<5;i++){if(p>2&&(i==2||i==4))continue;const[x,y]=at(i),done=p>2&&i==3,label=done?e[5]:e[i];if(p)box(x-25,y-22,50,44,done?c('--gold'):'#ffffff14',c('--gold'));g.fillStyle=done?'#1b1406':c('--text');g.fillText(label,x,y);
+if(p==1){g.font='11px Outfit,sans-serif';g.fillStyle=c('--mute');g.fillText(['name','assign','number','operator','number'][i],x,y+36);g.font='600 18px JetBrains Mono,monospace'}}
+g.fillStyle=c('--gold');g.font='600 15px Sora,sans-serif';g.fillText(names[p],X+W/2,Y+28);g.font='12px Outfit,sans-serif';g.fillStyle=c('--mute');g.fillText('Click to try another expression',X+W/2,Y+H-20);
+for(let i=0;i<5;i++){g.beginPath();g.arc(X+W/2+(i-2)*18,Y+H-44,i==p?5:3,0,7);g.fillStyle=i<=p?c('--gold'):c('--line');g.fill()}g.globalAlpha=1})(0)}
+</script></html>

@@ -1,0 +1,6 @@
+gemini.key
+*.tmp
+ai.json
+ai.out
+projects.dat
+*.exe
